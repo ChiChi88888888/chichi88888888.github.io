@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nguyễn Thị Chi — Portfolio</title>
+<meta name="description" content="Hồ sơ cá nhân của Nguyễn Thị Chi — sinh viên Tài chính - Ngân hàng, ĐH Kinh tế Quốc dân." />
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root{
+    --bg:#FBFBF9;
+    --bg-soft:#F1F4F0;
+    --ink:#14171A;
+    --ink-soft:#4D5258;
+    --ink-faint:#8A9097;
+    --accent:#146356;
+    --accent-soft:#E3EFE8;
+    --line:#E3E5DF;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--bg); color:var(--ink); font-family:'Work Sans', system-ui, sans-serif; line-height:1.6;}
+  h1,h2,h3{font-family:'Space Grotesk', sans-serif; margin:0;}
+  .mono{font-family:'JetBrains Mono', monospace;}
+  a{color:inherit;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:2px;}
+
+  /* ---- top nav ---- */
+  header.topbar{position:sticky; top:0; z-index:30; background:rgba(251,251,249,.97); border-bottom:1px solid var(--line); backdrop-filter:blur(4px);}
+  .topbar-inner{max-width:1040px; margin:0 auto; padding:14px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+  .brand{font-weight:600; font-size:1rem; white-space:nowrap;}
+  nav.topnav{display:flex; gap:18px; overflow-x:auto; font-size:.85rem;}
+  nav.topnav a{text-decoration:none; color:var(--ink-soft); white-space:nowrap; padding-bottom:3px; border-bottom:2px solid transparent;}
+  nav.topnav a.active{color:var(--accent); border-color:var(--accent);}
+
+  /* ---- hero ---- */
+  .hero{max-width:1040px; margin:0 auto; padding:52px 24px 28px; display:flex; gap:32px; align-items:center; flex-wrap:wrap;}
+  .hero-photo{
+    width:128px; height:128px; border-radius:50%; flex-shrink:0; overflow:hidden;
+    background:var(--accent-soft); display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk'; font-size:2.2rem; color:var(--accent);
+  }
+  .hero-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .eyebrow{color:var(--accent); text-transform:uppercase; letter-spacing:.1em; font-size:.72rem; margin:0 0 8px;}
+  .hero h1{font-size:2.2rem; margin-bottom:8px;}
+  .tagline{color:var(--ink-soft); font-size:1.02rem; margin-bottom:16px;}
+  .contact-chips{display:flex; flex-wrap:wrap; gap:10px; font-size:.85rem;}
+  .contact-chips span, .contact-chips a{background:var(--bg-soft); border:1px solid var(--line); padding:6px 13px; border-radius:999px; color:var(--ink-soft); text-decoration:none;}
+  .contact-chips a:hover{color:var(--accent); border-color:var(--accent);}
+
+  /* ---- stats ---- */
+  .stats{max-width:1040px; margin:0 auto; padding:0 24px 48px; display:grid; grid-template-columns:repeat(4,1fr); gap:14px;}
+  .stat{background:var(--bg-soft); border:1px solid var(--line); border-radius:14px; padding:16px; text-align:center;}
+  .stat .num{display:block; font-family:'Space Grotesk'; font-size:1.55rem; font-weight:600; color:var(--accent);}
+  .stat .label{font-size:.76rem; color:var(--ink-soft);}
+
+  /* ---- main ---- */
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px 80px;}
+  main{display:flex; flex-direction:column; gap:56px;}
+  section{scroll-margin-top:80px; opacity:0; transform:translateY(10px); transition:opacity .6s ease, transform .6s ease;}
+  section.in-view{opacity:1; transform:none;}
+  section h2{font-size:1.45rem; margin-bottom:20px; padding-bottom:10px; border-bottom:1px solid var(--line);}
+
+  .cat{margin-bottom:24px;}
+  .cat:last-child{margin-bottom:0;}
+  .cat .tag{display:inline-block; background:var(--accent-soft); color:var(--accent); font-size:.76rem; font-weight:600; padding:4px 12px; border-radius:999px; margin-bottom:12px;}
+
+  ul.cred-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px;}
+  ul.cred-list li{position:relative; padding-left:18px; color:var(--ink-soft); font-size:.95rem;}
+  ul.cred-list li::before{content:''; position:absolute; left:0; top:9px; width:6px; height:6px; border-radius:50%; background:var(--accent);}
+  ul.cred-list li strong{color:var(--ink);}
+
+  .chips{display:flex; flex-wrap:wrap; gap:10px;}
+  .chips span{background:var(--bg-soft); border:1px solid var(--line); padding:8px 14px; border-radius:999px; font-size:.88rem;}
+
+  ul.timeline{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:14px;}
+  ul.timeline li{padding-bottom:14px; border-bottom:1px dashed var(--line); color:var(--ink-soft); font-size:.95rem;}
+  ul.timeline li:last-child{border-bottom:none; padding-bottom:0;}
+  ul.timeline li strong{color:var(--ink); display:block; font-size:.98rem; margin-bottom:2px;}
+
+  p{color:var(--ink-soft); margin:0 0 10px;}
+  p:last-child{margin-bottom:0;}
+
+  footer{border-top:1px solid var(--line);}
+  footer .inner{max-width:1040px; margin:0 auto; padding:20px 24px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; font-size:.78rem; color:var(--ink-faint);}
+
+  @media (max-width:760px){
+    .stats{grid-template-columns:1fr 1fr;}
+    .hero h1{font-size:1.85rem;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    section{transition:none; opacity:1; transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     SỬA THÔNG TIN / ẢNH ĐẠI DIỆN TẠI ĐÂY:
+     - thay nội dung trong .hero-photo bằng <img src="avatar.jpg" alt="Nguyễn Thị Chi">
+       (đẩy file avatar.jpg lên cùng repo)
+     - sửa link Facebook/LinkedIn trong phần Liên hệ nếu có
+     ============================================================ -->
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <span class="brand">Nguyễn Thị Chi</span>
+    <nav class="topnav" id="topnav">
+      <a href="#about" data-id="about">Về tôi</a>
+      <a href="#achievements" data-id="achievements">Thành tích</a>
+      <a href="#activities" data-id="activities">Hoạt động</a>
+      <a href="#skills" data-id="skills">Kỹ năng</a>
+      <a href="#certs" data-id="certs">Chứng chỉ</a>
+      <a href="#experience" data-id="experience">Kinh nghiệm</a>
+      <a href="#contact" data-id="contact">Liên hệ</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-photo">NC<!-- thay bằng <img src="avatar.jpg" alt="Nguyễn Thị Chi"> --></div>
+  <div>
+    <p class="eyebrow mono">Hồ sơ cá nhân</p>
+    <h1>Nguyễn Thị Chi</h1>
+    <p class="tagline">Sinh viên Tài chính – Ngân hàng · Nghiên cứu khoa học &amp; truyền thông dự án sinh viên</p>
+    <div class="contact-chips">
+      <span>📍 Hoàng Mai, Hà Nội</span>
+      <a href="tel:0382676521">📞 0382 676 521</a>
+      <a href="mailto:Manhuafan25@gmail.com">✉ Manhuafan25@gmail.com</a>
+      <span>🎓 K65 · ĐH Kinh tế Quốc dân</span>
+    </div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat"><span class="num">Năm 3</span><span class="label">Sinh viên K65</span></div>
+  <div class="stat"><span class="num">12+</span><span class="label">Thành tích &amp; giải thưởng</span></div>
+  <div class="stat"><span class="num">9</span><span class="label">Hoạt động / dự án</span></div>
+  <div class="stat"><span class="num">5</span><span class="label">Chứng chỉ</span></div>
+</div>
+
+<div class="wrap">
+  <main>
+    <section id="about">
+      <h2>Về tôi</h2>
+      <p>Sinh viên năm 3 (K65) ngành Tài chính – Ngân hàng, Đại học Kinh tế Quốc dân.</p>
+      <p>Bên cạnh học tập, tôi tham gia nghiên cứu khoa học, các cuộc thi kinh doanh số, và nhiều hoạt động cộng đồng — đồng thời đảm nhận vai trò đại sứ truyền thông cho một số chương trình, sự kiện. Tôi thích những công việc cần phân tích, tổ chức và kết nối với nhiều người.</p>
+    </section>
+
+    <section id="achievements">
+      <h2>Thành tích nổi bật</h2>
+
+      <div class="cat">
+        <span class="tag">Nghiên cứu &amp; học thuật</span>
+        <ul class="cred-list">
+          <li>Đồng tác giả bài báo <strong>“Factors Influencing the Adoption Intention of Electric Vehicles Among Hanoi (Vietnam) Residents”</strong> — Hội thảo Quốc tế IC‑HUSO 2026</li>
+          <li>Đồng tác giả bài báo <strong>“Vai trò của trí thức trẻ trong nền kinh tế số”</strong> — Hội thảo khoa học Quốc gia</li>
+          <li>Giải khuyến khích nghiên cứu khoa học — Đại học Kinh tế Quốc dân</li>
+          <li>Top 50 tác phẩm, Cuộc thi chính luận về bảo vệ nền tảng tư tưởng của Đảng lần thứ Năm (2025) — giấy khen của BCH Đảng bộ ĐHKTQD</li>
+        </ul>
+      </div>
+
+      <div class="cat">
+        <span class="tag">Cuộc thi &amp; kinh doanh số</span>
+        <ul class="cred-list">
+          <li>Học bổng Ngân hàng KEB Hana (2023 – 2024)</li>
+          <li>Quán quân MCCB ST Lighthouses</li>
+          <li>Top 20 Cuộc thi thực chiến kinh doanh E‑Battlefield · Top 40 Social Pioneers</li>
+          <li>Giải khuyến khích Cuộc thi Sinh viên Kinh doanh số (DBC) — Hiệp hội Thương mại điện tử Việt Nam</li>
+        </ul>
+      </div>
+
+      <div class="cat">
+        <span class="tag">Danh hiệu &amp; đại sứ truyền thông</span>
+        <ul class="cred-list">
+          <li>Sinh viên 5 tốt — Đại học Kinh tế Quốc dân</li>
+          <li>Đại sứ truyền thông chương trình Power Talk của LUXORA</li>
+          <li>Đại sứ truyền thông liveshow “Cẩm ca”</li>
+          <li>Đại sứ sinh viên Google</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="activities">
+      <h2>Hoạt động &amp; dự án</h2>
+
+      <div class="cat">
+        <span class="tag">Leader dự án kinh doanh số</span>
+        <ul class="cred-list">
+          <li>Leader dự án <strong>“Đóng gói xanh”</strong> — Cuộc thi Sinh viên Kinh doanh số</li>
+          <li>Leader dự án <strong>“Phân tích và bán hàng online”</strong> — Cuộc thi Sinh viên Kinh doanh số</li>
+        </ul>
+      </div>
+
+      <div class="cat">
+        <span class="tag">Tình nguyện &amp; cộng đồng</span>
+        <ul class="cred-list">
+          <li>Thành viên Đội sinh viên tình nguyện đồng hương Bắc Ninh</li>
+          <li>Ban tổ chức chương trình “Ngày hội non sông”</li>
+          <li>Tham gia chiến dịch tình nguyện “Tết Yêu Thương” của hội sinh viên</li>
+          <li>Tham gia dự án vẽ tường “Thế giới ước mơ” tại trường mầm non SOS Hà Nội</li>
+          <li>Điều phối booth Triển lãm 95 năm phát triển Đảng tại VEC</li>
+        </ul>
+      </div>
+
+      <div class="cat">
+        <span class="tag">Đoàn – Hội &amp; giao lưu quốc tế</span>
+        <ul class="cred-list">
+          <li>Thành viên Liên chi đoàn Viện Ngân hàng – Tài chính, ĐHKTQD</li>
+          <li>Tham gia chương trình giao lưu quốc tế E‑FIESTA 2025: KEYSCAPE</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="skills">
+      <h2>Kỹ năng</h2>
+      <div class="chips">
+        <span>Phân tích &amp; tổng hợp thông tin</span>
+        <span>Làm việc nhóm</span>
+        <span>Thuyết trình</span>
+        <span>Tổ chức &amp; quản lý</span>
+      </div>
+    </section>
+
+    <section id="certs">
+      <h2>Chứng chỉ</h2>
+      <ul class="cred-list">
+        <li>Microsoft Office Specialist (MOS) – Excel</li>
+        <li>Microsoft Office Specialist (MOS) – Word</li>
+        <li>Microsoft Office Specialist (MOS) – PowerPoint</li>
+        <li>Chứng chỉ MC ST Lighthouses</li>
+        <li>Gemini Certified Student</li>
+      </ul>
+    </section>
+
+    <section id="experience">
+      <h2>Kinh nghiệm làm việc</h2>
+      <ul class="timeline">
+        <li><strong>RM Tập sự SME</strong>MB Fast Track 2025</li>
+        <li><strong>Chuyên viên chăm sóc khách hàng</strong>VietinBPO</li>
+        <li><strong>Tư vấn bán hàng, livestream sản phẩm &amp; chăm sóc khách hàng</strong>Tự kinh doanh / freelance</li>
+        <li><strong>MC dẫn dắt các chương trình, sự kiện</strong>Freelance</li>
+        <li><strong>Gia sư dạy học</strong>Freelance</li>
+      </ul>
+    </section>
+
+    <section id="contact">
+      <h2>Liên hệ</h2>
+      <p>Cách nhanh nhất để liên hệ với tôi là qua email hoặc số điện thoại bên dưới.</p>
+      <div class="contact-chips" style="margin-top:12px;">
+        <a href="mailto:Manhuafan25@gmail.com">✉ Manhuafan25@gmail.com</a>
+        <a href="tel:0382676521">📞 0382 676 521</a>
+        <span>📍 Hoàng Mai, Hà Nội</span>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="inner mono">
+    <span>© 2026 Nguyễn Thị Chi</span>
+    <span>built for github.io</span>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('#topnav a'));
+
+    var fadeObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){ e.target.classList.add('in-view'); fadeObs.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    sections.forEach(function(s){ fadeObs.observe(s); });
+
+    var spyObs = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var id = e.target.id;
+          navLinks.forEach(function(a){
+            a.classList.toggle('active', a.getAttribute('data-id') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
+    sections.forEach(function(s){ spyObs.observe(s); });
+  })();
+</script>
+
+</body>
+</html>
